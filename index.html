@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="PT-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA - Fake Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <style>
+        .card-img-top { height: 200px; object-fit: contain; padding: 20px; }
+        .card { height: 100%; transition: transform 0.2s; }
+        .card:hover { transform: scale(1.02); box-shadow: 0 10px 20px rgba(0,0,0,.1); }
+    </style>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-primary mb-4">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1">QA Fake Store</span>
+        </div>
+    </nav>
+    <div id="listaProdutos" class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col text-center mt-5">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p>Carregando api...</p>
+        </div>
+    </div>
+    <script>
+        const API_URL = 'https://fakestoreapi.com/products';
+
+        async function carregarProdutos() {
+            try {
+                const resposta = await fetch(API_URL);
+                const produtos = await resposta.json();
+                exibirProdutos(produtos);
+            } catch (erro) {
+                console.error('Erro ao carregar produtos:', erro);
+                document.getElementById('listaProdutos').innerHTML = '<p class="text-danger">Erro ao carregar produtos.</p>';
+            }
+        }
+
+        function exibirProdutos(produtos) {
+
+            const container = document.getElementById('listaProdutos');
+            container.innerHTML = '';
+            produtos.forEach(produto => {
+                const cardHtml = `
+                    <div class="col">
+                        <div class="card h-100">
+                            <img src="${produto.image}" class="card-img-top" alt="${produto.title}">
+                            <div class="card-body d-flex -flex-column">
+                                <h5 class="card-title">${produto.title}</h5>
+                                <p class="card-text text-success fw-bold">${produto.price}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+            });
+        }
+
+        carregarProdutos();
+    </script>
+</body>
+</html>
